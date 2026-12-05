@@ -41,6 +41,12 @@ python -m grounded_or_not --policy examples/policy.txt --answer examples/unsuppo
 python -m grounded_or_not --policy examples/policy.txt --answer examples/partially_supported.txt
 ```
 
+You can also run the CLI module directly. `--reference` is an alias for `--policy`.
+
+```sh
+python -m grounded_or_not.cli --reference examples/policy.txt --answer examples/supported.txt
+```
+
 To check your own inputs, replace both file paths. Quote paths that contain spaces. To see all three verdicts in a single report, use the bundled refund example.
 
 ```sh

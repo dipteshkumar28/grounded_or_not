@@ -23,7 +23,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description="Check an AI-generated answer against a reference policy.",
     )
-    parser.add_argument("--policy", type=Path, required=True, help="UTF-8 policy file")
+    parser.add_argument(
+        "--policy", "--reference", type=Path, required=True, help="UTF-8 policy file",
+    )
     parser.add_argument("--answer", type=Path, required=True, help="UTF-8 answer file")
     args = parser.parse_args(argv)
 
@@ -36,3 +38,7 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     print(json.dumps(results, indent=2, ensure_ascii=False))
     return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

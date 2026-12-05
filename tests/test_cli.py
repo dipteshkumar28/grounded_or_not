@@ -16,6 +16,23 @@ class CLITests(unittest.TestCase):
             cwd=ROOT, capture_output=True, encoding="utf-8", check=False, timeout=10,
         )
 
+    def test_cli_module_entry_point_accepts_reference_alias(self):
+        command = [sys.executable, "-m", "grounded_or_not.cli"]
+        help_result = subprocess.run(
+            [*command, "--help"], cwd=ROOT, capture_output=True, encoding="utf-8", timeout=10,
+        )
+        self.assertEqual(help_result.returncode, 0, help_result.stderr)
+        self.assertIn("--reference", help_result.stdout)
+
+        result = subprocess.run(
+            [*command, "--reference", "examples/policy.txt", "--answer", "examples/supported.txt"],
+            cwd=ROOT, capture_output=True, encoding="utf-8", timeout=10,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stderr, "")
+        row, = json.loads(result.stdout)
+        self.assertEqual(row["verdict"], "supported")
+
     def test_documented_example_returns_three_verdicts_and_policy_quotes(self):
         policy = ROOT / "examples" / "refund_policy.txt"
         result = self.run_cli(policy, ROOT / "examples" / "answer.txt")
